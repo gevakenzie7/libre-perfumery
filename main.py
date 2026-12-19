@@ -27,6 +27,11 @@ if __name__ == "__main__":
     for key in ("40.0g", "28 days", "IFRA", "18% EDP", "orange blossom 1.4",
                 "perfumer's alcohol 95% 32.8g", "No vodka"):
         assert key in ENTRY, key
+    # Pyramid arithmetic must close: 2.0 + 2.8 + 2.4 = 7.2g oils,
+    # 7.2g + 32.8g alcohol = 40.0g total at 18% EDP.
+    assert "2.0+2.8+2.4=7.2g" in ENTRY
+    assert abs((2.0 + 2.8 + 2.4 + 32.8) - 40.0) < 1e-9
+    assert abs(7.2 / 40.0 - 0.18) < 1e-9
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
